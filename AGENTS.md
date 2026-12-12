@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Page URL, title, description, H1, canonical, store links and sources live in `src/lib/site.ts`; routes call `pageHead(key)`. Why: one registry feeds head tags, sitemap and the handover table.
+- Page bodies live in `src/components/pages/`, route files stay thin. Why: the bodies are exported to a production repo with a different router.
+- Only `src/components/site/SiteLink.tsx` imports the router `Link` for page content. Why: one file to swap when porting.
+- The PGSI test keeps answers in component state only: no `<form>`, storage, analytics events, network calls or URL state. Why: answers must never leave the browser.
+- Canonical URLs point at the production origin (`PROD_ORIGIN`), not the preview host. Why: the build is a staging copy of spelinsikt.se.
+- Wrap unverified medical, product and PGSI result copy in `<Review>`; `SHOW_REVIEW_FLAGS` hides them for publishing. Keep `docs/HANDOVER.md` in sync when pages or metadata change.
+- All site copy is Swedish (`<html lang="sv">`).

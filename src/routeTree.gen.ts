@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AnhorigRouteImport } from './routes/anhorig'
+import { Route as BlockeraSpelsidorRouteImport } from './routes/blockera-spelsidor'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SlutaSpelaRouteImport } from './routes/sluta-spela'
+import { Route as TestaDinaSpelvanorRouteImport } from './routes/testa-dina-spelvanor'
+import { Route as SpelberoendeIndexRouteImport } from './routes/spelberoende.index'
+import { Route as SpelberoendeBehandlingRouteImport } from './routes/spelberoende.behandling'
+import { Route as SpelberoendeTeckenRouteImport } from './routes/spelberoende.tecken'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnhorigRoute = AnhorigRouteImport.update({
+  id: '/anhorig',
+  path: '/anhorig',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlockeraSpelsidorRoute = BlockeraSpelsidorRouteImport.update({
+  id: '/blockera-spelsidor',
+  path: '/blockera-spelsidor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlutaSpelaRoute = SlutaSpelaRouteImport.update({
+  id: '/sluta-spela',
+  path: '/sluta-spela',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestaDinaSpelvanorRoute = TestaDinaSpelvanorRouteImport.update({
+  id: '/testa-dina-spelvanor',
+  path: '/testa-dina-spelvanor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpelberoendeIndexRoute = SpelberoendeIndexRouteImport.update({
+  id: '/spelberoende/',
+  path: '/spelberoende/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpelberoendeBehandlingRoute = SpelberoendeBehandlingRouteImport.update({
+  id: '/spelberoende/behandling',
+  path: '/spelberoende/behandling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpelberoendeTeckenRoute = SpelberoendeTeckenRouteImport.update({
+  id: '/spelberoende/tecken',
+  path: '/spelberoende/tecken',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/anhorig': typeof AnhorigRoute
+  '/blockera-spelsidor': typeof BlockeraSpelsidorRoute
+  '/contact': typeof ContactRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sluta-spela': typeof SlutaSpelaRoute
+  '/testa-dina-spelvanor': typeof TestaDinaSpelvanorRoute
+  '/spelberoende/behandling': typeof SpelberoendeBehandlingRoute
+  '/spelberoende/tecken': typeof SpelberoendeTeckenRoute
+  '/spelberoende/': typeof SpelberoendeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/anhorig': typeof AnhorigRoute
+  '/blockera-spelsidor': typeof BlockeraSpelsidorRoute
+  '/contact': typeof ContactRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sluta-spela': typeof SlutaSpelaRoute
+  '/testa-dina-spelvanor': typeof TestaDinaSpelvanorRoute
+  '/spelberoende/behandling': typeof SpelberoendeBehandlingRoute
+  '/spelberoende/tecken': typeof SpelberoendeTeckenRoute
+  '/spelberoende': typeof SpelberoendeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/anhorig': typeof AnhorigRoute
+  '/blockera-spelsidor': typeof BlockeraSpelsidorRoute
+  '/contact': typeof ContactRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sluta-spela': typeof SlutaSpelaRoute
+  '/testa-dina-spelvanor': typeof TestaDinaSpelvanorRoute
+  '/spelberoende/behandling': typeof SpelberoendeBehandlingRoute
+  '/spelberoende/tecken': typeof SpelberoendeTeckenRoute
+  '/spelberoende/': typeof SpelberoendeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about-us'
+    | '/anhorig'
+    | '/blockera-spelsidor'
+    | '/contact'
+    | '/sitemap.xml'
+    | '/sluta-spela'
+    | '/testa-dina-spelvanor'
+    | '/spelberoende/behandling'
+    | '/spelberoende/tecken'
+    | '/spelberoende/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about-us'
+    | '/anhorig'
+    | '/blockera-spelsidor'
+    | '/contact'
+    | '/sitemap.xml'
+    | '/sluta-spela'
+    | '/testa-dina-spelvanor'
+    | '/spelberoende/behandling'
+    | '/spelberoende/tecken'
+    | '/spelberoende'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-us'
+    | '/anhorig'
+    | '/blockera-spelsidor'
+    | '/contact'
+    | '/sitemap.xml'
+    | '/sluta-spela'
+    | '/testa-dina-spelvanor'
+    | '/spelberoende/behandling'
+    | '/spelberoende/tecken'
+    | '/spelberoende/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutUsRoute: typeof AboutUsRoute
+  AnhorigRoute: typeof AnhorigRoute
+  BlockeraSpelsidorRoute: typeof BlockeraSpelsidorRoute
+  ContactRoute: typeof ContactRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SlutaSpelaRoute: typeof SlutaSpelaRoute
+  TestaDinaSpelvanorRoute: typeof TestaDinaSpelvanorRoute
+  SpelberoendeBehandlingRoute: typeof SpelberoendeBehandlingRoute
+  SpelberoendeTeckenRoute: typeof SpelberoendeTeckenRoute
+  SpelberoendeIndexRoute: typeof SpelberoendeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anhorig': {
+      id: '/anhorig'
+      path: '/anhorig'
+      fullPath: '/anhorig'
+      preLoaderRoute: typeof AnhorigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blockera-spelsidor': {
+      id: '/blockera-spelsidor'
+      path: '/blockera-spelsidor'
+      fullPath: '/blockera-spelsidor'
+      preLoaderRoute: typeof BlockeraSpelsidorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sluta-spela': {
+      id: '/sluta-spela'
+      path: '/sluta-spela'
+      fullPath: '/sluta-spela'
+      preLoaderRoute: typeof SlutaSpelaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testa-dina-spelvanor': {
+      id: '/testa-dina-spelvanor'
+      path: '/testa-dina-spelvanor'
+      fullPath: '/testa-dina-spelvanor'
+      preLoaderRoute: typeof TestaDinaSpelvanorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spelberoende/': {
+      id: '/spelberoende/'
+      path: '/spelberoende'
+      fullPath: '/spelberoende/'
+      preLoaderRoute: typeof SpelberoendeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spelberoende/behandling': {
+      id: '/spelberoende/behandling'
+      path: '/spelberoende/behandling'
+      fullPath: '/spelberoende/behandling'
+      preLoaderRoute: typeof SpelberoendeBehandlingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spelberoende/tecken': {
+      id: '/spelberoende/tecken'
+      path: '/spelberoende/tecken'
+      fullPath: '/spelberoende/tecken'
+      preLoaderRoute: typeof SpelberoendeTeckenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutUsRoute: AboutUsRoute,
+  AnhorigRoute: AnhorigRoute,
+  BlockeraSpelsidorRoute: BlockeraSpelsidorRoute,
+  ContactRoute: ContactRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SlutaSpelaRoute: SlutaSpelaRoute,
+  TestaDinaSpelvanorRoute: TestaDinaSpelvanorRoute,
+  SpelberoendeBehandlingRoute: SpelberoendeBehandlingRoute,
+  SpelberoendeTeckenRoute: SpelberoendeTeckenRoute,
+  SpelberoendeIndexRoute: SpelberoendeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
