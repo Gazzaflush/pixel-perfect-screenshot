@@ -12,5 +12,5 @@
 
 - Built as a static multi-page site: TanStack Start prerenders every route in `PAGES` to its own HTML file under `dist/client/`.
 - `BASE_PATH` in `vite.config.ts` and `src/lib/site.ts` must match the repository name (`/pixel-perfect-screenshot/`).
-- No environment variables, secrets, Supabase or Lovable runtime services are used.
+- No environment variables, secrets, Supabase or external runtime services are used.
 - Deploy workflow: `.github/workflows/deploy.yml` (build + upload `dist/client` to GitHub Pages).

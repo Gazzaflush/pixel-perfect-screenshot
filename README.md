@@ -1,11 +1,11 @@
 # Pixel-Perfect Screenshot
 
-Spelinsikts kunskapssidor, självtest (PGSI) och startsida – byggd i Lovable som ett
-TanStack Start-projekt och konverterad till en statisk webbplats för GitHub Pages.
+Spelinsikts kunskapssidor, självtest (PGSI) och startsida – konverterad till en statisk
+webbplats för GitHub Pages.
 
 Det här är en **förhandsversion/demo**, inte produktionssajten:
 
-- Ingen koppling till Supabase, Lovable Cloud eller några miljövariabler/secrets.
+- Ingen koppling till Supabase eller några miljövariabler/secrets.
 - Alla sidor är statiskt förrenderade (`SSG`) vid bygget.
 - `noindex, nofollow` och `robots.txt` med `Disallow: /` så att sajten inte indexeras.
 - Canonical/OG pekar på GitHub Pages-adressen, inte på `spelinsikt.se`.

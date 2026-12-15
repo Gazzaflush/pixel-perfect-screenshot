@@ -1,6 +1,6 @@
 # Överlämning: Spelinsikt – kunskapssidor, självtest och SEO
 
-Fristående bygge (Lovable-projekt). Inget är anslutet till Spelinsikts GitHub-repo och inget är publicerat på spelinsikt.se. Dokumentet beskriver vad som finns, vad som är kontrollerat och vad som behöver göras i produktionsrepot.
+Fristående bygge, konverterat till en statisk GitHub Pages-sajt. Inget är publicerat på spelinsikt.se. Dokumentet beskriver vad som finns, vad som är kontrollerat och vad som behöver göras i produktionsrepot.
 
 ## 1. Sidor, sökfrågor och metadata
 
@@ -34,7 +34,7 @@ H1 står i `src/lib/site.ts` (`PAGES`) tillsammans med title och beskrivning. Al
 | Sitemap | `src/routes/sitemap[.]xml.tsx` | Byggs från sidregistret |
 | Färger, typsnitt, textstilar | `src/styles.css` | Tailwind v4-tokens med Spelinsikts färger (#1d2935, #172431, #00a089, #008570, #6ccfc0), Poppins och Inter |
 | Tester | `src/test/pgsi.test.ts`, `src/test/app-routing.test.tsx` | `bunx vitest run` |
-| Bilder | `export-assets/` i exporten | I Lovable-projektet ligger bilderna som CDN-pekare (`src/assets/*.asset.json`). Lägg in filerna från `export-assets/` i produktionsrepot och byt importerna |
+| Bilder | `src/assets/*.webp` | Bilderna ligger lokalt i repot och importeras som vanliga Vite-tillgångar |
 
 Produktionssajten använder vanlig CSS, det här bygget använder Tailwind v4. Antingen läggs Tailwind till i produktionsrepot, eller så översätts klasserna till befintliga CSS-klasser. Färgvärdena är desamma som i produktionens `--site-*`-variabler.
 
