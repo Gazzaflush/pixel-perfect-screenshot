@@ -15,3 +15,4 @@
 - `BASE_PATH` in `vite.config.ts` and `src/lib/site.ts` must match the repository name (`/pixel-perfect-screenshot/`).
 - No environment variables, secrets, Supabase or external runtime services are used.
 - Deploy workflow: `.github/workflows/deploy.yml` (build + upload `dist/client` to GitHub Pages).
+- Keep package-lock.json synchronized with package.json using npm's lockfile generation after dependency changes; verify npm ci on a clean copy. Why: GitHub Actions installs with npm ci, independently of bun.lock.

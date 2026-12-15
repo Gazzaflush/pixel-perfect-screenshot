@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Rätta npm-låsfilen och verifiera ren installation, 17 tester och GitHub Pages-bygge i en ren kopia.
+
 - [x] Ta bort vita ytterramar och visa appens startsida som huvudbild; kontrollerat på dator och mobil.
 
 - [x] Startsida, Om oss, Kontakt och sju kunskapssidor med unik metadata och canonical
