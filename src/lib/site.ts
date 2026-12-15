@@ -74,11 +74,11 @@ export type SourceKey = keyof typeof SOURCES;
 export const PAGES = {
   home: {
     path: "/",
-    title: "Stöd vid spelberoende och för anhöriga | Spelinsikt",
+    title: "Sluta spela tillsammans – app för spelare och anhöriga | Spelinsikt",
     description:
-      "Spelinsikt är en ideell förening som ger anonymt stöd vid problem med spel om pengar – för dig som spelar och för dig som är anhörig. Hitta hjälp i dag.",
-    h1: "Stöd vid spelproblem och för anhöriga",
-    query: "stöd spelberoende / hjälp spelproblem",
+      "Gratis app där spelare och anhöriga gör resan tillsammans: gemenskap, dagliga verktyg och en spelblockerare som meddelar din stödperson om den stängs av.",
+    h1: "Sluta spela – tillsammans med någon som står bakom dig",
+    query: "sluta spela app / stöd spelberoende anhörig",
   },
   about: {
     path: "/about-us",

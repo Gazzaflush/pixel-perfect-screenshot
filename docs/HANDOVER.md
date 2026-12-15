@@ -6,7 +6,7 @@ Fristående bygge (Lovable-projekt). Inget är anslutet till Spelinsikts GitHub-
 
 | URL | Huvudsökfråga | Title | Metabeskrivning |
 | --- | --- | --- | --- |
-| `/` | stöd spelberoende / hjälp spelproblem | Stöd vid spelberoende och för anhöriga \| Spelinsikt | Spelinsikt är en ideell förening som ger anonymt stöd vid problem med spel om pengar – för dig som spelar och för dig som är anhörig. Hitta hjälp i dag. |
+| `/` | sluta spela app / stöd spelberoende anhörig | Sluta spela tillsammans – app för spelare och anhöriga \| Spelinsikt | Gratis app där spelare och anhöriga gör resan tillsammans: gemenskap, dagliga verktyg och en spelblockerare som meddelar din stödperson om den stängs av. |
 | `/about-us` | spelinsikt om oss | Om oss – föreningen bakom Spelinsikt \| Spelinsikt | Spelinsikt är en ideell förening startad av två personer med egen erfarenhet av spelberoende. Läs varför vi startade och vad vi erbjuder spelare och anhöriga. |
 | `/contact` | spelinsikt kontakt | Kontakt – hör av dig till Spelinsikt \| Spelinsikt | Kontakta den ideella föreningen Spelinsikt med frågor om appen, samarbeten eller volontärarbete. Här hittar du också vägar till akut stöd vid spelproblem. |
 | `/spelberoende` | vad är spelberoende | Vad är spelberoende? Tecken, hjälp och stöd \| Spelinsikt | Spelberoende innebär att man tappat kontrollen över sitt spelande om pengar. Här förklarar vi vad det är, hur det märks och hur du söker hjälp. |
@@ -86,6 +86,7 @@ Gula rutor i förhandsvisningen markerar samma punkter.
 - Medicinska texter på `/spelberoende`, `/spelberoende/tecken`, `/spelberoende/behandling` (särskilt vår egen förklaring av vad KBT innebär).
 - PGSI:s fyra resultattexter och beskedet till den som inte spelat (`PGSI_RESULT_TEXT` i `PgsiTest.tsx`).
 - Produktpåståenden om appen: funktionslistan på startsidan, anhörigdelen, stödpersonens notis när spelblockeraren stängs av. Underlaget är butikssidorna i App Store och Google Play.
+- Startsidan (ändrad 2026-12-15): säljer appen och budskapet ”gör resan tillsammans”. Stödlinjen-rutan och Stödlinjen i sidfoten är borttagna från startsidan (finns kvar på kunskapssidorna och Kontakt; sidfoten länkar till `/spelberoende/behandling`). Bekräfta: stödpersonen får notis **och** mejl när spelblockeraren stängs av, notisexemplets text, siffran ”cirka 1 000 personer” (intern uppgift) samt att skärmbilden med appens rubrik ”BetBlocker” får visas. Nya skärmbilder kommer från projektet Spelinsikt Presentation (`stod-*.webp`, `app-milstolpe.webp`, `app-humor.webp`).
 - Spelblockeraren beskrivs enbart som ”gratis i dagsläget”. Inget om avancerat skydd, pris, enheter eller betalning åt någon annan visas (enligt besked 2026-12-12). Sidan `/blockera-spelsidor` finns kvar i förenklad form.
 - ”Finns för iPhone, iPad och Android” – från butikssidorna.
 - Stycken utan egen källa: tecken som anhöriga märker, exempelfraser för samtal, stycket om återfall, ”de minuterna som avgör”.

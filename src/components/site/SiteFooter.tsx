@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, PROD_LINKS, SOCIAL, STODLINJEN } from "@/lib/site";
+import { CONTACT_EMAIL, PROD_LINKS, SOCIAL } from "@/lib/site";
 
 import { Ext, SiteLink } from "./SiteLink";
 
@@ -9,21 +9,21 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-surface-deep">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <h2 className="text-base">Behöver du prata med någon nu?</h2>
+          <h2 className="text-base">Spelinsikt</h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            Stödlinjen är kostnadsfri och du kan vara anonym – både som spelare och som anhörig.
+            Gratis app för dig som vill sluta spela om pengar – och för dig som är anhörig. Gör
+            resan tillsammans.
           </p>
-          <p className="mt-3">
-            <a href={STODLINJEN.tel} className="text-lg font-semibold text-brand-soft underline underline-offset-4">
-              {STODLINJEN.phone}
-            </a>
+          <p className="mt-3 text-sm">
+            <SiteLink to="/" hash="ladda-ner" className="font-semibold text-brand-soft underline underline-offset-4">
+              Ladda ner appen
+            </SiteLink>
           </p>
-          <p className="mt-2 text-sm">
-            <Ext href={STODLINJEN.url} className={linkClass}>
-              stodlinjen.se (chatt och öppettider)
-            </Ext>
+          <p className="mt-3 text-sm">
+            <SiteLink to="/spelberoende/behandling" className={linkClass}>
+              Vård, stödlinjer och akut hjälp
+            </SiteLink>
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">Vid fara för livet: ring 112.</p>
         </div>
 
         <nav aria-label="Kunskap om spelberoende">
@@ -40,7 +40,7 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-label="Om Spelinsikt">
-          <h2 className="text-base">Spelinsikt</h2>
+          <h2 className="text-base">Föreningen</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li><SiteLink to="/about-us" className={linkClass}>Om oss</SiteLink></li>
             <li><SiteLink to="/contact" className={linkClass}>Kontakt</SiteLink></li>

@@ -68,8 +68,8 @@ export function BlockeraPage() {
           webbplatser och appar. Den är gratis i dagsläget.
         </p>
         <p>
-          Har du bjudit in en stödperson i appen får den personen en notis om spelblockeraren
-          stängs av.
+          Har du bjudit in en stödperson i appen får den personen en notis och ett mejl om
+          spelblockeraren stängs av. Då kan ni prata med varandra direkt.
         </p>
       </AppBox>
       <Review>

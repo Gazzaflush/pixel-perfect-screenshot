@@ -142,6 +142,8 @@ export function AnhorigPage() {
           <li>Innehåll om gränssättning, kommunikation och egenomsorg</li>
           <li>Kunskap om spelberoende och hur det fungerar</li>
           <li>Möjlighet att kopplas in som stödperson åt den som spelar</li>
+          <li>Som stödperson får du en notis och ett mejl om spelblockeraren stängs av</li>
+          <li>Du kan använda appen även om den som spelar inte gör det</li>
         </ul>
       </AppBox>
 
