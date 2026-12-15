@@ -3,6 +3,10 @@
 
 export const PROD_ORIGIN = "https://spelinsikt.se";
 
+// GitHub Pages-adressen för detta demobygge. Används för canonical/og:url så att
+// förhandsversionen inte pekar på produktionsadressen. Sajten är noindex.
+export const SITE_ORIGIN = "https://antonhenriksson.github.io/pixel-perfect-screenshot";
+
 /** Visar gula granskningsrutor i förhandsvisningen. Sätt till false inför publicering. */
 export const SHOW_REVIEW_FLAGS = true;
 
@@ -158,7 +162,7 @@ export type PageKey = keyof typeof PAGES;
 export type SitePath = (typeof PAGES)[PageKey]["path"];
 
 export function canonicalUrl(key: PageKey): string {
-  return `${PROD_ORIGIN}${PAGES[key].path}`;
+  return `${SITE_ORIGIN}${PAGES[key].path}`;
 }
 
 /** head() för en sida: unik title, beskrivning, Open Graph och canonical till produktionsadressen. */
@@ -169,6 +173,7 @@ export function pageHead(key: PageKey) {
     meta: [
       { title: page.title },
       { name: "description", content: page.description },
+      { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: page.title },
       { property: "og:description", content: page.description },
       { property: "og:type", content: key === "home" ? "website" : "article" },

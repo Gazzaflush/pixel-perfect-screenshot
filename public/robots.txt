@@ -1,16 +1,3 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Förhandsversion/demo på GitHub Pages – ska inte indexeras.
 User-agent: *
-Allow: /
-
-Sitemap: https://spelinsikt.se/sitemap.xml
+Disallow: /

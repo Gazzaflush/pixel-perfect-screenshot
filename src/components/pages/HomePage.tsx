@@ -1,15 +1,15 @@
 import { ArrowRight, Ban, BellRing, ClipboardCheck, HeartHandshake, LifeBuoy, ListChecks, Users } from "lucide-react";
 
-import anhoriga from "@/assets/anhoriga.webp.asset.json";
-import app1 from "@/assets/app-01.webp.asset.json";
-import app2 from "@/assets/app-02.webp.asset.json";
-import app3 from "@/assets/app-03.webp.asset.json";
-import appHumor from "@/assets/app-humor.webp.asset.json";
-import appMilstolpe from "@/assets/app-milstolpe.webp.asset.json";
-import hero from "@/assets/hero.webp.asset.json";
-import stodBjudIn from "@/assets/stod-bjud-in.webp.asset.json";
-import stodInstallningar from "@/assets/stod-installningar.webp.asset.json";
-import stodKod from "@/assets/stod-kod.webp.asset.json";
+import anhoriga from "@/assets/anhoriga.webp";
+import app1 from "@/assets/app-01.webp";
+import app2 from "@/assets/app-02.webp";
+import app3 from "@/assets/app-03.webp";
+import appHumor from "@/assets/app-humor.webp";
+import appMilstolpe from "@/assets/app-milstolpe.webp";
+import hero from "@/assets/hero.webp";
+import stodBjudIn from "@/assets/stod-bjud-in.webp";
+import stodInstallningar from "@/assets/stod-installningar.webp";
+import stodKod from "@/assets/stod-kod.webp";
 import { Review, StoreButtons } from "@/components/site/Article";
 import { SiteLink, btnSecondary } from "@/components/site/SiteLink";
 import { CONTACT_EMAIL, PAGES, type SitePath } from "@/lib/site";
@@ -21,19 +21,19 @@ const TOGETHER_STEPS = [
   {
     title: "Bjud in någon du litar på",
     text: "Du som spelar bjuder in en stödperson direkt i appen. Stödpersonen delar sin kod med dig, och sedan är ni kopplade till varandra.",
-    img: stodBjudIn.url,
+    img: stodBjudIn,
     alt: "Appens översikt där spelaren kan bjuda in en stödperson",
   },
   {
     title: "Du bestämmer vad som delas",
     text: "Välj om din stödperson ska se dina spelfria dagar, ditt humör och dina uppskattade besparingar. Du kan ändra dig när du vill.",
-    img: stodInstallningar.url,
+    img: stodInstallningar,
     alt: "Inställningar där spelaren väljer vad stödpersonen får se",
   },
   {
     title: "Ni följs åt i vardagen",
     text: "Stödpersonen ser hur det går och kan höra av sig i rätt stund – i stället för att gissa, oroa sig eller kontrollera.",
-    img: stodKod.url,
+    img: stodKod,
     alt: "Stödpersonens vy med koden som delas med den som spelar",
   },
 ];
@@ -62,11 +62,11 @@ const FEATURES = [
 ];
 
 const APP_SHOTS = [
-  { src: app2.url, alt: "Appens gemenskap, där medlemmar delar inlägg och milstolpar", light: false },
-  { src: app1.url, alt: "Appens översikt med kalender över spelfria dagar", light: false },
-  { src: appMilstolpe.url, alt: "Appen visar pengar du inte spelat bort och hur långt du har kommit", light: true },
-  { src: appHumor.url, alt: "Daglig incheckning i appen: hur mår du i dag?", light: true },
-  { src: app3.url, alt: "Appens verktyg: stödperson, dina skäl att sluta och humörlogg", light: false },
+  { src: app2, alt: "Appens gemenskap, där medlemmar delar inlägg och milstolpar", light: false },
+  { src: app1, alt: "Appens översikt med kalender över spelfria dagar", light: false },
+  { src: appMilstolpe, alt: "Appen visar pengar du inte spelat bort och hur långt du har kommit", light: true },
+  { src: appHumor, alt: "Daglig incheckning i appen: hur mår du i dag?", light: true },
+  { src: app3, alt: "Appens verktyg: stödperson, dina skäl att sluta och humörlogg", light: false },
 ];
 
 const ENTRIES: { to: SitePath; title: string; text: string; icon: typeof Ban }[] = [
@@ -128,7 +128,7 @@ export function HomePage() {
     <>
       <section className="relative isolate overflow-hidden">
         <img
-          src={hero.url}
+          src={hero}
           alt=""
           fetchPriority="high"
           width={1600}
@@ -158,7 +158,7 @@ export function HomePage() {
           </div>
           <div className={`${shotFrame} mx-auto hidden w-64 lg:block`}>
             <img
-              src={stodInstallningar.url}
+              src={stodInstallningar}
               alt="Appen: välj vad din stödperson får se"
               width={540}
               height={1100}
@@ -305,7 +305,7 @@ export function HomePage() {
       <section className="py-14">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2">
           <img
-            src={anhoriga.url}
+            src={anhoriga}
             alt=""
             loading="lazy"
             width={611}

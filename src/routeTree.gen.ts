@@ -14,7 +14,6 @@ import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AnhorigRouteImport } from './routes/anhorig'
 import { Route as BlockeraSpelsidorRouteImport } from './routes/blockera-spelsidor'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SlutaSpelaRouteImport } from './routes/sluta-spela'
 import { Route as TestaDinaSpelvanorRouteImport } from './routes/testa-dina-spelvanor'
 import { Route as SpelberoendeIndexRouteImport } from './routes/spelberoende.index'
@@ -44,11 +43,6 @@ const BlockeraSpelsidorRoute = BlockeraSpelsidorRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SlutaSpelaRoute = SlutaSpelaRouteImport.update({
@@ -83,7 +77,6 @@ export interface FileRoutesByFullPath {
   '/anhorig': typeof AnhorigRoute
   '/blockera-spelsidor': typeof BlockeraSpelsidorRoute
   '/contact': typeof ContactRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sluta-spela': typeof SlutaSpelaRoute
   '/testa-dina-spelvanor': typeof TestaDinaSpelvanorRoute
   '/spelberoende/behandling': typeof SpelberoendeBehandlingRoute
@@ -96,7 +89,6 @@ export interface FileRoutesByTo {
   '/anhorig': typeof AnhorigRoute
   '/blockera-spelsidor': typeof BlockeraSpelsidorRoute
   '/contact': typeof ContactRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sluta-spela': typeof SlutaSpelaRoute
   '/testa-dina-spelvanor': typeof TestaDinaSpelvanorRoute
   '/spelberoende/behandling': typeof SpelberoendeBehandlingRoute
@@ -110,7 +102,6 @@ export interface FileRoutesById {
   '/anhorig': typeof AnhorigRoute
   '/blockera-spelsidor': typeof BlockeraSpelsidorRoute
   '/contact': typeof ContactRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sluta-spela': typeof SlutaSpelaRoute
   '/testa-dina-spelvanor': typeof TestaDinaSpelvanorRoute
   '/spelberoende/behandling': typeof SpelberoendeBehandlingRoute
@@ -125,7 +116,6 @@ export interface FileRouteTypes {
     | '/anhorig'
     | '/blockera-spelsidor'
     | '/contact'
-    | '/sitemap.xml'
     | '/sluta-spela'
     | '/testa-dina-spelvanor'
     | '/spelberoende/behandling'
@@ -138,7 +128,6 @@ export interface FileRouteTypes {
     | '/anhorig'
     | '/blockera-spelsidor'
     | '/contact'
-    | '/sitemap.xml'
     | '/sluta-spela'
     | '/testa-dina-spelvanor'
     | '/spelberoende/behandling'
@@ -151,7 +140,6 @@ export interface FileRouteTypes {
     | '/anhorig'
     | '/blockera-spelsidor'
     | '/contact'
-    | '/sitemap.xml'
     | '/sluta-spela'
     | '/testa-dina-spelvanor'
     | '/spelberoende/behandling'
@@ -165,7 +153,6 @@ export interface RootRouteChildren {
   AnhorigRoute: typeof AnhorigRoute
   BlockeraSpelsidorRoute: typeof BlockeraSpelsidorRoute
   ContactRoute: typeof ContactRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlutaSpelaRoute: typeof SlutaSpelaRoute
   TestaDinaSpelvanorRoute: typeof TestaDinaSpelvanorRoute
   SpelberoendeBehandlingRoute: typeof SpelberoendeBehandlingRoute
@@ -208,13 +195,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sluta-spela': {
@@ -261,7 +241,6 @@ const rootRouteChildren: RootRouteChildren = {
   AnhorigRoute: AnhorigRoute,
   BlockeraSpelsidorRoute: BlockeraSpelsidorRoute,
   ContactRoute: ContactRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlutaSpelaRoute: SlutaSpelaRoute,
   TestaDinaSpelvanorRoute: TestaDinaSpelvanorRoute,
   SpelberoendeBehandlingRoute: SpelberoendeBehandlingRoute,

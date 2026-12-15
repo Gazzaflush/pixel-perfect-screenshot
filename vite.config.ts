@@ -1,18 +1,38 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import path from "node:path";
+
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+import { PAGES } from "./src/lib/site";
+
+// GitHub Pages för ett projekt ligger under /<repo>/.
+const BASE_PATH = "/pixel-perfect-screenshot/";
 
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+  base: BASE_PATH,
+  css: { transformer: "lightningcss" },
+  plugins: [
+    tailwindcss(),
+    tanstackStart({
+      router: { basepath: BASE_PATH.replace(/\/$/, "") },
+      // Varje sida förrenderas till en egen HTML-fil (statisk SSG i stället för SSR).
+      pages: Object.values(PAGES).map((page) => ({ path: page.path })),
+      prerender: { enabled: true, crawlLinks: false },
+    }),
+    viteReact(),
+  ],
+  resolve: {
+    tsconfigPaths: true,
+    alias: { "@": path.resolve(import.meta.dirname, "./src") },
+    dedupe: [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+      "@tanstack/react-query",
+      "@tanstack/query-core",
+    ],
   },
 });
