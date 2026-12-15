@@ -163,6 +163,27 @@
 
 /* Löpande text på kunskapssidorna. */
 @layer components {
+  .app-screenshot {
+    width: 100%;
+    filter: drop-shadow(0 14px 18px oklch(0 0 0 / 0.25));
+  }
+  .app-screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .app-screenshot--plain {
+    overflow: hidden;
+    border: 6px solid var(--surface-deep);
+    border-radius: 2rem;
+    background: var(--surface-deep);
+  }
+  .app-screenshot--plain img {
+    border-radius: 1.625rem;
+  }
+  .app-screenshot--embedded img {
+    clip-path: inset(2.1% 4.5% round 10% / 5%);
+  }
   .rich > * + * {
     margin-top: 1rem;
   }

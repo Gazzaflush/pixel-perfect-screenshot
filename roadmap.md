@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Ta bort vita ytterramar och visa appens startsida som huvudbild; kontrollerat på dator och mobil.
+
 - [x] Startsida, Om oss, Kontakt och sju kunskapssidor med unik metadata och canonical
 - [x] PGSI-självtest (lokalt, inget sparas) med tester
 - [x] Spelblockeraren: kalla den "spelblockerare", skriv bara att den är gratis i dagsläget, visa inget om avancerat spelskydd, pris eller enheter

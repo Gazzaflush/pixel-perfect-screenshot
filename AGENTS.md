@@ -7,6 +7,7 @@
 - Canonical URLs point at `SITE_ORIGIN` (the GitHub Pages demo address), not the production origin. Why: this build is a non-production preview of spelinsikt.se and must stay `noindex`.
 - Wrap unverified medical, product and PGSI result copy in `<Review>`; `SHOW_REVIEW_FLAGS` hides them for publishing. Keep `docs/HANDOVER.md` in sync when pages or metadata change.
 - All site copy is Swedish (`<html lang="sv">`).
+- HomePage renders app images through its local AppScreenshot helper and the app-screenshot CSS classes. Why: raw screenshots and embedded phone frames need different edge treatments without white outer borders.
 
 ## GitHub Pages conversion notes
 

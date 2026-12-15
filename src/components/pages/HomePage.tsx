@@ -14,8 +14,26 @@ import { Review, StoreButtons } from "@/components/site/Article";
 import { SiteLink, btnSecondary } from "@/components/site/SiteLink";
 import { CONTACT_EMAIL, PAGES, type SitePath } from "@/lib/site";
 
-/** Vit ram runt skärmbilder som har ljus bakgrund, så att de sitter snyggt på mörk yta. */
-const shotFrame = "rounded-2xl bg-foreground p-2";
+/** Befintliga telefonbilder klipps vid ramen, så att vita ytterkanter inte visas. */
+function AppScreenshot({ src, alt, embedded = false, eager = false }: {
+  src: string;
+  alt: string;
+  embedded?: boolean;
+  eager?: boolean;
+}) {
+  return (
+    <div className={embedded ? "app-screenshot app-screenshot--embedded" : "app-screenshot app-screenshot--plain"}>
+      <img
+        src={src}
+        alt={alt}
+        width={600}
+        height={1300}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
+      />
+    </div>
+  );
+}
 
 const TOGETHER_STEPS = [
   {
@@ -62,11 +80,11 @@ const FEATURES = [
 ];
 
 const APP_SHOTS = [
-  { src: app2, alt: "Appens gemenskap, där medlemmar delar inlägg och milstolpar", light: false },
-  { src: app1, alt: "Appens översikt med kalender över spelfria dagar", light: false },
-  { src: appMilstolpe, alt: "Appen visar pengar du inte spelat bort och hur långt du har kommit", light: true },
-  { src: appHumor, alt: "Daglig incheckning i appen: hur mår du i dag?", light: true },
-  { src: app3, alt: "Appens verktyg: stödperson, dina skäl att sluta och humörlogg", light: false },
+  { src: app2, alt: "Appens gemenskap, där medlemmar delar inlägg och milstolpar", embedded: false },
+  { src: app1, alt: "Appens översikt med kalender över spelfria dagar", embedded: false },
+  { src: appMilstolpe, alt: "Appen visar pengar du inte spelat bort och hur långt du har kommit", embedded: true },
+  { src: appHumor, alt: "Daglig incheckning i appen: hur mår du i dag?", embedded: true },
+  { src: app3, alt: "Appens verktyg: stödperson, dina skäl att sluta och humörlogg", embedded: false },
 ];
 
 const ENTRIES: { to: SitePath; title: string; text: string; icon: typeof Ban }[] = [
@@ -156,14 +174,8 @@ export function HomePage() {
               <li>Byggd av människor med egen erfarenhet</li>
             </ul>
           </div>
-          <div className={`${shotFrame} mx-auto hidden w-64 lg:block`}>
-            <img
-              src={stodInstallningar}
-              alt="Appen: välj vad din stödperson får se"
-              width={540}
-              height={1100}
-              className="h-auto w-full rounded-xl"
-            />
+          <div className="mx-auto w-56 sm:w-64 lg:w-72">
+            <AppScreenshot src={app1} alt="Appens startsida med kalender över spelfria dagar" eager />
           </div>
         </div>
       </section>
@@ -179,15 +191,8 @@ export function HomePage() {
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
             {TOGETHER_STEPS.map((step, index) => (
               <li key={step.title} className="rounded-xl border border-border bg-card p-5">
-                <div className={`${shotFrame} mx-auto w-44`}>
-                  <img
-                    src={step.img}
-                    alt={step.alt}
-                    loading="lazy"
-                    width={540}
-                    height={1100}
-                    className="h-auto w-full rounded-xl"
-                  />
+                <div className="mx-auto w-48">
+                  <AppScreenshot src={step.img} alt={step.alt} embedded />
                 </div>
                 <p className="mt-5 text-sm font-semibold text-brand-soft">Steg {index + 1}</p>
                 <h3 className="mt-1 text-xl">{step.title}</h3>
@@ -264,17 +269,10 @@ export function HomePage() {
             ))}
           </ul>
 
-          <ul className="mt-8 flex snap-x gap-4 overflow-x-auto pb-3" aria-label="Skärmbilder från appen">
+          <ul className="mt-8 flex snap-x items-start gap-6 overflow-x-auto pb-6 pt-3" aria-label="Skärmbilder från appen">
             {APP_SHOTS.map((shot) => (
               <li key={shot.src} className="w-52 shrink-0 snap-start sm:w-60">
-                <img
-                  src={shot.src}
-                  alt={shot.alt}
-                  loading="lazy"
-                  width={600}
-                  height={1300}
-                  className={`h-auto w-full rounded-2xl border border-border ${shot.light ? "bg-foreground" : ""}`}
-                />
+                <AppScreenshot src={shot.src} alt={shot.alt} embedded={shot.embedded} />
               </li>
             ))}
           </ul>

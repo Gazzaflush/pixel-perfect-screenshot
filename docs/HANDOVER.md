@@ -38,6 +38,8 @@ H1 står i `src/lib/site.ts` (`PAGES`) tillsammans med title och beskrivning. Al
 
 Produktionssajten använder vanlig CSS, det här bygget använder Tailwind v4. Antingen läggs Tailwind till i produktionsrepot, eller så översätts klasserna till befintliga CSS-klasser. Färgvärdena är desamma som i produktionens `--site-*`-variabler.
 
+Skärmbilder på startsidan använder `AppScreenshot` i `HomePage.tsx` och `.app-screenshot` i `src/styles.css`. Rena skärmbilder får en mörk telefonram; bilder med inbyggd telefonram klipps så att de vita ytterkanterna försvinner. Huvudbilden är `app-01.webp`: appens startsida med kalender över spelfria dagar, även synlig på mobil.
+
 ## 3. Granskat av nuvarande spelinsikt.se (2026-12-12)
 
 - `/`, `/about-us` och `/contact` skickar samma HTML: title ”Spelinsikt | Support for gambling addiction and families”, samma engelska beskrivning och `canonical` = `https://spelinsikt.se`. Sidspecifik metadata sätts först av JavaScript.
